@@ -1,0 +1,63 @@
+from datetime import datetime
+from base_plugin import BasePlugin, HookResult, HookStrategy
+from ui.settings import Header, Switch, Input, Divider
+
+__id__ = "hello_commands"
+__name__ = "Hello Commands"
+__description__ = (
+    "Adds quick chat commands such as .shrug and .time using a configurable prefix."
+)
+__author__ = "AuuuyGram Docs"
+__version__ = "1.0.0"
+__min_version__ = ">=13.2.1"
+__sdk_version__ = ">=1.4.6.4"
+
+
+class HelloCommandsPlugin(BasePlugin):
+    def on_plugin_load(self):
+        self.add_on_send_message_hook()
+        self.log("HelloCommandsPlugin loaded")
+
+    def create_settings(self):
+        return [
+            Header(text="Commands"),
+            Switch(
+                key="enabled",
+                text="Enable chat commands",
+                default=True,
+                subtext="Expand .shrug and .time before sending",
+                icon="msg_settings",
+            ),
+            Input(
+                key="prefix",
+                text="Command prefix",
+                default=".",
+                subtext="Single character or short prefix (default: .)",
+            ),
+            Divider(text="Example: type .shrug or .time in any chat."),
+        ]
+
+    def on_send_message_hook(self, account: int, params):
+        if not self.get_setting("enabled", True):
+            return HookResult()
+
+        text = getattr(params, "message", None)
+        if not isinstance(text, str):
+            return HookResult()
+
+        prefix = str(self.get_setting("prefix", ".") or ".")
+        stripped = text.strip()
+        if not stripped.startswith(prefix):
+            return HookResult()
+
+        cmd = stripped[len(prefix):].strip().lower()
+        if cmd == "shrug":
+            params.message = r"¯\_(ツ)_/¯"
+            return HookResult(strategy=HookStrategy.MODIFY, params=params)
+
+        if cmd == "time":
+            now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            params.message = f"Current local time: {now}"
+            return HookResult(strategy=HookStrategy.MODIFY, params=params)
+
+        return HookResult()

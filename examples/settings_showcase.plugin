@@ -1,0 +1,84 @@
+from base_plugin import BasePlugin
+from ui.settings import Header, Switch, Selector, Input, EditText, Text, Divider
+from ui.bulletin import BulletinHelper
+
+__id__ = "settings_showcase"
+__name__ = "Settings Showcase"
+__description__ = (
+    "Demonstrates ui.settings widgets: Header, Switch, Selector, Input, EditText, Text, Divider, and sub-screens."
+)
+__author__ = "AuuuyGram Docs"
+__version__ = "1.0.0"
+__min_version__ = ">=13.2.1"
+__sdk_version__ = ">=1.4.6.4"
+
+
+class SettingsShowcasePlugin(BasePlugin):
+    def create_settings(self):
+        return [
+            Header(text="Basic Controls"),
+            Switch(
+                key="feature_enabled",
+                text="Enable showcase feature",
+                default=True,
+                subtext="Toggle state is automatically saved",
+                icon="msg_settings",
+                on_change=lambda v: BulletinHelper.show_info(
+                    "Enabled" if v else "Disabled"
+                ),
+            ),
+            Selector(
+                key="verbosity",
+                text="Log level",
+                default=1,
+                items=["Quiet", "Normal", "Verbose"],
+                on_change=lambda idx: BulletinHelper.show_info(f"Selected index: {idx}"),
+            ),
+            Input(
+                key="tag",
+                text="Custom tag",
+                default="auuuy",
+                subtext="Tap to edit in a dialog",
+            ),
+            Divider(text="Inline editor and nested screens below."),
+            Header(text="Text & Sub-Screens"),
+            EditText(
+                key="notes",
+                hint="Write notes here...",
+                default="",
+                multiline=True,
+                max_length=300,
+            ),
+            Text(
+                text="Open nested screen",
+                subtext="Example of create_sub_fragment",
+                accent=True,
+                create_sub_fragment=lambda: [
+                    Header(text="Nested Screen"),
+                    Switch(key="nested_flag", text="Nested option", default=False),
+                    Divider(text="All keys share the same plugin settings storage."),
+                ],
+            ),
+            Text(
+                text="Show current config summary",
+                on_click=self._show_summary,
+            ),
+            Text(
+                text="Reset defaults",
+                red=True,
+                icon="msg_delete",
+                on_click=self._reset_defaults,
+            ),
+        ]
+
+    def _show_summary(self, _view):
+        enabled = self.get_setting("feature_enabled", True)
+        tag = self.get_setting("tag", "auuuy")
+        BulletinHelper.show_info(f"enabled={enabled}, tag={tag}")
+
+    def _reset_defaults(self, _view):
+        self.set_setting("feature_enabled", True, reload_settings=False)
+        self.set_setting("verbosity", 1, reload_settings=False)
+        self.set_setting("tag", "auuuy", reload_settings=False)
+        self.set_setting("notes", "", reload_settings=True)
+        BulletinHelper.show_success("Defaults restored")

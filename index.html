@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuuuyGram Plugins SDK Documentation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="icon-btn mobile-only" aria-label="Toggle Menu">☰</button>
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="32,26 4,4 16,36" fill="#FFB234" />
+          <polygon points="32,26 60,4 48,36" fill="#FFB234" />
+          <polygon points="32,26 10,48 32,38" fill="#FF8A14" />
+          <polygon points="32,26 54,48 32,38" fill="#FF8A14" />
+          <polygon points="32,20 26,32 32,42 38,32" fill="#E66E00" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">AuuuyGram <span class="accent">Plugins</span></span>
+          <span class="brand-sub" id="sdkBadge">Python 3.11 • SDK 1.4.6.5</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="Поиск по документации..." autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <button id="themeToggle" class="icon-btn" title="Theme">☀</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-group-title" id="navTitle">Разделы</div>
+      <nav id="navList" class="nav-list"></nav>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title" id="platformCardTitle">Платформа</div>
+        <p id="platformCardText"></p>
+      </div>
+    </aside>
+
+    <main class="content-wrap">
+      <div id="contentContainer" class="content"></div>
+
+      <section id="generatorSection" class="generator-card">
+        <div class="generator-header">
+          <h2 id="genTitle">Генератор шаблона .plugin</h2>
+          <p id="genSubtitle">Настрой метаданные и нужные модули, затем скачай готовый файл.</p>
+        </div>
+
+        <div class="gen-grid">
+          <label class="gen-field">
+            <span>__id__</span>
+            <input id="genId" type="text" value="my_cool_plugin" pattern="^[a-zA-Z][a-zA-Z0-9_-]{1,31}$" />
+          </label>
+          <label class="gen-field">
+            <span>__name__</span>
+            <input id="genName" type="text" value="My Cool Plugin" />
+          </label>
+          <label class="gen-field">
+            <span>__author__</span>
+            <input id="genAuthor" type="text" value="YourName" />
+          </label>
+          <label class="gen-field">
+            <span>__version__</span>
+            <input id="genVersion" type="text" value="1.0.0" />
+          </label>
+        </div>
+
+        <div class="gen-toggles">
+          <label class="check-pill"><input type="checkbox" id="genSendHook" checked /> <span id="lblSendHook">Перехват сообщений (.cmd)</span></label>
+          <label class="check-pill"><input type="checkbox" id="genSettings" checked /> <span id="lblSettings">Экран настроек</span></label>
+          <label class="check-pill"><input type="checkbox" id="genMenuItem" /> <span id="lblMenuItem">Пункт в меню сообщения</span></label>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang" id="genFileName">my_cool_plugin.plugin</span>
+            <div class="code-actions">
+              <button id="genCopyBtn" class="mini-btn">Копировать</button>
+              <button id="genDownloadBtn" class="mini-btn primary">Скачать .plugin</button>
+            </div>
+          </div>
+          <pre><code id="genPreview"></code></pre>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span id="footerText">AuuuyGram Plugins SDK 1.4.6.5 • Python 3.11 (Android full flavor)</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

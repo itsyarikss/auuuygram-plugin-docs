@@ -1,0 +1,41 @@
+from base_plugin import BasePlugin, MenuItemData, MenuItemType
+from android_utils import copy_to_clipboard
+from ui.bulletin import BulletinHelper
+
+__id__ = "message_tools"
+__name__ = "Message Tools"
+__description__ = (
+    "Adds a context menu action on messages to inspect and copy Message ID and Dialog ID."
+)
+__author__ = "AuuuyGram Docs"
+__version__ = "1.0.0"
+__min_version__ = ">=13.2.1"
+__sdk_version__ = ">=1.4.6.4"
+
+
+class MessageToolsPlugin(BasePlugin):
+    def on_plugin_load(self):
+        self.add_menu_item(
+            MenuItemData(
+                menu_type=MenuItemType.MESSAGE_CONTEXT_MENU,
+                text="Copy Message & Dialog ID",
+                icon="msg_copy",
+                subtext="Quick debug helper",
+                on_click=self._on_copy_ids,
+            )
+        )
+
+    def _on_copy_ids(self, context: dict):
+        msg = context.get("message")
+        dialog_id = context.get("dialog_id")
+
+        if msg is None:
+            BulletinHelper.show_error("Message object is unavailable")
+            return
+
+        msg_id = msg.getId()
+        chat_or_user_id = dialog_id if dialog_id is not None else msg.getDialogId()
+        payload = f"dialog_id={chat_or_user_id}, message_id={msg_id}"
+
+        copy_to_clipboard(payload)
+        BulletinHelper.show_success(f"Copied: {payload}")
