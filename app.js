@@ -201,7 +201,7 @@
       `__description__ = "Generated AuuuyGram plugin template"`,
       `__author__ = "${author}"`,
       `__version__ = "${version}"`,
-      `__min_version__ = ">=13.2.1"`,
+      `__min_version__ = "13.2.1"`,
       `__sdk_version__ = ">=1.4.6.4"`,
       "",
       "",

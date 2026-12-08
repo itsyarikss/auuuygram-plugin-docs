@@ -9,7 +9,7 @@ __description__ = (
 )
 __author__ = "AuuuyGram Docs"
 __version__ = "1.0.0"
-__min_version__ = ">=13.2.1"
+__min_version__ = "13.2.1"
 __sdk_version__ = ">=1.4.6.4"
 
 

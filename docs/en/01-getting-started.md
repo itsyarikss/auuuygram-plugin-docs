@@ -29,8 +29,8 @@ A `.plugin` file is a UTF-8 Python module containing two parts:
 | `__author__` | No | Author name or `@username`. | `"@username"` |
 | `__version__` | No | Plugin version string (defaults to `"1.0"`). | `"1.0.0"` |
 | `__icon__` | No | Telegram sticker icon in `"StickerPackShortName/index"` format (`0`-based index). | `"exteraPlugins/1"` |
-| `__app_version__` | No | Required client version constraint. | `">=13.2.1"` |
-| `__min_version__` | No | Alternative minimum version field (also read by Desktop preview box). | `">=13.2.1"` |
+| `__app_version__` | No | Client version constraint (with operator: `>=`, `<=`, `==`, `>`, `<`). | `">=13.2.1"` |
+| `__min_version__` | No | Minimum version **without `>=`** (parser prepends `>=` automatically; also read by Desktop). | `"13.2.1"` |
 | `__sdk_version__` | No | Required Python SDK version (current: `1.4.6.5`). | `">=1.4.6.4"` |
 | `__requirements__` | No | Extra PyPI packages installed via `pip`. | `"pytz"` or `["pytz", "httpx"]` |
 

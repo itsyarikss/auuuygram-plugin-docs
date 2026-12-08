@@ -194,7 +194,7 @@ window.AUUUY_DOCS = (() => {
                 <tr><td><code>__version__</code></td><td>Нет</td><td>Версия плагина (по умолчанию <code>"1.0"</code>).</td><td><code>"1.0.0"</code></td></tr>
                 <tr><td><code>__icon__</code></td><td>Нет</td><td>Иконка из стикерпака Telegram: <code>"КороткоеИмяПака/индекс"</code> (счёт с <code>0</code>).</td><td><code>"exteraPlugins/1"</code></td></tr>
                 <tr><td><code>__app_version__</code></td><td>Нет</td><td>Ограничение версии клиента (операторы <code>&gt;=</code>, <code>&lt;=</code>, <code>==</code>, <code>&gt;</code>, <code>&lt;</code>).</td><td><code>"&gt;=13.2.1"</code></td></tr>
-                <tr><td><code>__min_version__</code></td><td>Нет</td><td>Альтернативное поле минимальной версии (читается и в карточке на ПК).</td><td><code>"&gt;=13.2.1"</code></td></tr>
+                <tr><td><code>__min_version__</code></td><td>Нет</td><td>Минимальная версия клиента <b>без оператора <code>&gt;=</code></b> (парсер подставляет <code>&gt;=</code> сам!). Читается и на ПК.</td><td><code>"13.2.1"</code></td></tr>
                 <tr><td><code>__sdk_version__</code></td><td>Нет</td><td>Требуемая версия SDK (актуальная: <code>1.4.6.5</code>).</td><td><code>"&gt;=1.4.6.4"</code></td></tr>
                 <tr><td><code>__requirements__</code></td><td>Нет</td><td>Дополнительные библиотеки PyPI для автоматической установки через <code>pip</code>.</td><td><code>["pytz", "humanize"]</code></td></tr>
               </tbody>
@@ -917,7 +917,8 @@ class DeepLinkPlugin(BasePlugin):
                 <tr><td><code>__author__</code></td><td>No</td><td>Author name or <code>@username</code>.</td><td><code>"@yourname"</code></td></tr>
                 <tr><td><code>__version__</code></td><td>No</td><td>Version string (defaults to <code>"1.0"</code>).</td><td><code>"1.0.0"</code></td></tr>
                 <tr><td><code>__icon__</code></td><td>No</td><td>Sticker icon in <code>"PackShortName/index"</code> format (<code>0</code>-based).</td><td><code>"exteraPlugins/1"</code></td></tr>
-                <tr><td><code>__app_version__</code> / <code>__min_version__</code></td><td>No</td><td>Minimum client version constraint.</td><td><code>"&gt;=13.2.1"</code></td></tr>
+                <tr><td><code>__app_version__</code></td><td>No</td><td>Client version constraint (requires operator: <code>&gt;=</code>, <code>&lt;=</code>, <code>==</code>, <code>&gt;</code>, <code>&lt;</code>).</td><td><code>"&gt;=13.2.1"</code></td></tr>
+                <tr><td><code>__min_version__</code></td><td>No</td><td>Minimum version <b>without <code>&gt;=</code></b> (the parser prepends <code>&gt;=</code> automatically). Also read by Desktop.</td><td><code>"13.2.1"</code></td></tr>
                 <tr><td><code>__sdk_version__</code></td><td>No</td><td>Required SDK version (current: <code>1.4.6.5</code>).</td><td><code>"&gt;=1.4.6.4"</code></td></tr>
                 <tr><td><code>__requirements__</code></td><td>No</td><td>Extra PyPI packages installed via <code>pip</code>.</td><td><code>["pytz"]</code></td></tr>
               </tbody>
